@@ -501,17 +501,68 @@ footer{background:#e3eee9;padding:4rem 0 1.6rem;border-top:1px solid var(--line)
 
 /* ===== animated gradient + glassmorphism ===== */
 :root{
-  --gbg:linear-gradient(125deg,#e53935 0%,#ffffff 20%,#1e66f5 40%,#111111 58%,#16a34a 78%,#ffffff 92%,#e53935 100%);
+  --gbg:linear-gradient(125deg,#ffd9d9 0%,#ffffff 20%,#d3e3ff 40%,#e6e7ea 58%,#d4f1de 78%,#ffffff 92%,#ffd9d9 100%);
   --glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.65);--glass-s:0 20px 60px rgba(47,138,132,.18)
 }
 @keyframes gshift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .hero-in{padding:clamp(1.6rem,4vw,3.2rem);border-radius:34px;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--glass-s),inset 0 1px 0 rgba(255,255,255,.7);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
 .band .wrap{padding:clamp(1.8rem,5vw,4rem) clamp(1.2rem,4vw,3rem);border-radius:38px;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--glass-s),inset 0 1px 0 rgba(255,255,255,.7);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
 .band .stat{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-[data-theme="dark"]{--gbg:linear-gradient(125deg,#b91c1c 0%,#050505 22%,#1d4ed8 42%,#000000 60%,#15803d 80%,#050505 92%,#b91c1c 100%);--glass:rgba(10,14,16,.62);--glass-b:rgba(255,255,255,.14);--glass-s:0 20px 60px rgba(0,0,0,.45)}
+[data-theme="dark"]{--gbg:linear-gradient(125deg,#3a1517 0%,#0a0a0a 22%,#14264d 42%,#050505 60%,#123a22 80%,#0a0a0a 92%,#3a1517 100%);--glass:rgba(10,14,16,.62);--glass-b:rgba(255,255,255,.14);--glass-s:0 20px 60px rgba(0,0,0,.45)}
 [data-theme="dark"] .hero,[data-theme="dark"] .band{background:var(--gbg);background-size:320% 320%}
 [data-theme="dark"] .band .stat{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
 @media(max-width:620px){.hero-in{border-radius:26px}.band .wrap{border-radius:28px}}
+
+/* ===== v5: flat light gradient, balanced type, all-device layout, scroll motion ===== */
+.hero{min-height:100vh;min-height:100svh}
+.hero-in,.band .wrap{padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
+h2{font-size:clamp(1.65rem,3.6vw,2.7rem);margin:.8rem 0 1rem}
+.hero h1{font-size:clamp(2rem,5vw,3.9rem);line-height:1.12;margin:1rem 0}
+.hero .lead{font-size:clamp(.98rem,1.4vw,1.1rem)}
+.band h2{font-size:clamp(1.65rem,3.8vw,2.9rem);max-width:820px}
+.hs-head h2{font-size:clamp(1.5rem,3vw,2.3rem)}
+.hero-stats b{font-size:clamp(1.6rem,3vw,2.3rem)}
+.stat b{font-size:clamp(1.7rem,3.4vw,2.7rem)}
+.ptxt h3{font-size:clamp(1.3rem,2.2vw,1.8rem)}
+.tl-card h3{font-size:clamp(1.2rem,2vw,1.4rem)}
+.why h3{font-size:clamp(1.1rem,1.8vw,1.25rem)}
+.fo-q{font-size:clamp(1.05rem,1.8vw,1.4rem)}
+.lead{font-size:clamp(.98rem,1.3vw,1.1rem)}
+body{font-size:clamp(15px,1.1vw + 11px,17px)}
+.reveal.z{transform:translateY(30px) scale(.92)}
+.reveal.z.in{transform:none}
+img{max-width:100%}
+/* tablet */
+@media(min-width:621px) and (max-width:1000px){
+  .hero{padding:110px 0 80px}
+  .hero-in{max-width:640px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .panel{width:min(80vw,640px)}
+}
+/* large desktop */
+@media(min-width:1500px){.wrap{width:min(1320px,90%)}}
+/* phones */
+@media(max-width:620px){
+  .hero{padding:100px 0 70px}
+  .hero h1{font-size:clamp(1.85rem,8.2vw,2.4rem)}
+  h2{font-size:clamp(1.5rem,6.6vw,1.9rem)}
+  .band{padding:70px 0;min-height:0}
+  .band h2{font-size:clamp(1.5rem,6.6vw,1.9rem)}
+  .cta-row .btn{flex:1 1 100%}
+  .hero-stats{gap:1.4rem}
+  .scrollcue{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:1.1rem .6rem}
+  .info .ic{padding:.9rem 1rem}
+  .tl-card h3{font-size:1.15rem}
+  .nav{height:68px}.links{inset:68px 0 auto 0}
+}
+@media(max-width:380px){
+  .logo-img{height:42px}
+  .btn{padding:.85rem 1.2rem;font-size:.9rem}
+  .stats{grid-template-columns:1fr}
+}
+@media(max-width:860px) and (orientation:landscape){.hero{min-height:0;padding:96px 0 60px}}
 </style>
   <meta name="google-site-verification" content="8fHIni4goez3r2nAeo5Xmw0QVB7fFq-74ntYto1jHNc" />
 </head>
@@ -734,7 +785,7 @@ document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})(
         <span class="eyebrow">Founder &amp; CEO</span>
         <h3 class="fo-name" id="foName" hidden></h3>
         <div class="qm" aria-hidden="true">“</div>
-        <p class="fo-q">Fifteen years ago we started with one simple promise — build every home as if it were our own. Today, that promise lives in every kitchen, door and staircase we make.</p>
+        <p class="fo-q">"Hi, I'm Sathiyakeerthi, founder of Turbo interior & wood works company. With over 15 years of hands-on experience in interior design and custom wood works, I personally oversee every project from first sketch to final finish."</p>
         <div class="fo-sig"><span>Founder &amp; CEO, TURBO Interiors</span></div>
       </div>
     </aside>
@@ -746,12 +797,16 @@ document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})(
     <div class="fg">
       <div>
         <a href="#home" class="logo foot" style="margin-bottom:1rem"><img class="logo-img" data-img="logoin" data-ext="png,jpg,jpeg,webp,svg" alt="TURBO Interior Design & Wood Works logo"><span class="logo-txt"><b>TURBO</b><small>Interior Design & Wood Works</small></span></a>
-        <p style="max-width:340px">15 years of crafting modular kitchens, wardrobes, doors, staircases and complete home interiors in Trichy, Tamil Nadu.</p>
+        <p style="max-width:340px">TURBO Interior & wood works
+is Best interior and carpenter servies in trichy</p>
       </div>
       <div><h4>Services</h4><div id="fsv"></div></div>
       <div><h4>Quick links</h4><a href="#about">About</a><a href="#services">Services</a><a href="#finishes">Finishes</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
     </div>
     <div class="copy"><span>© <span id="yr"></span> TURBO Interior Design &amp; Wood Works, Trichy. All rights reserved.</span><span>Crafted with care in Tamil Nadu</span></div>
+  </div>
+   </div>
+    <div class="copy"><span>❤️<span id="yr"></span>Developed by Mr.Gurusaran B</span><span> <a href="https://gurusaran-b123.github.io/Guru-portfolio/">Click here</a></span></div>
   </div>
 </footer>
 
@@ -851,6 +906,10 @@ secs.forEach(s=>navIO.observe(s));
 let readied=false;const ready=()=>{if(readied)return;readied=true;document.body.classList.add("ready")};
 addEventListener("load",()=>setTimeout(ready,1700));setTimeout(ready,3200);
 
+/* scroll-animation extras: stagger + more reveal targets */
+$$(".why-g .why,.stats .stat").forEach((el,i)=>el.style.setProperty("--dl",(i%3)*.12+"s"));
+$$(".fg>div,.copy,.fin-art,.founder,.info .ic,.hs-head").forEach(el=>el.classList.add("reveal"));
+$$(".stats .stat,.founder").forEach(el=>el.classList.add("z"));
 /* reveal + counters */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -5% 0px"});
 $$(".reveal").forEach(el=>io.observe(el));
