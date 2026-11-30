@@ -167,7 +167,7 @@ header.scrolled{background:rgba(251,249,244,.88);backdrop-filter:blur(16px);bord
 .plank::after{content:"";position:absolute;inset:0;background-image:var(--vgrain);background-size:300px 300px;mix-blend-mode:multiply;opacity:.35}
 
 /* hero */
-.hero{min-height:100vh;display:grid;align-items:center;padding:120px 0 90px;overflow:hidden;isolation:isolate;background:radial-gradient(900px 600px at 80% 15%,rgba(95,184,174,.3),transparent 60%),radial-gradient(800px 600px at 5% 95%,rgba(233,130,92,.2),transparent 60%),radial-gradient(600px 400px at 50% 55%,rgba(247,213,139,.28),transparent 70%),var(--bg)}
+.hero{min-height:100vh;display:grid;align-items:center;padding:120px 0 90px;overflow:hidden;isolation:isolate;background:var(--gbg);background-size:320% 320%;animation:gshift 22s ease-in-out infinite}
 #dust{position:absolute;inset:0;z-index:0;pointer-events:none}
 .giant{position:absolute;left:50%;top:50%;margin:-.55em 0 0 -1.7em;font-family:var(--serif);font-weight:900;font-size:clamp(6rem,30vw,28rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(47,138,132,.18);letter-spacing:.05em;z-index:-2;white-space:nowrap;user-select:none}
 .hero .plank{z-index:-1}
@@ -245,7 +245,7 @@ body.ready .hin{opacity:1;transform:none}
 .hs-bar i{display:block;height:100%;transform-origin:left;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--teal2),var(--coral))}
 
 /* stats band */
-.band{min-height:78vh;display:grid;place-items:center;overflow:hidden;isolation:isolate;text-align:center;padding:90px 0}
+.band{min-height:78vh;display:grid;place-items:center;overflow:hidden;isolation:isolate;text-align:center;padding:90px 0;background:var(--gbg);background-size:320% 320%;animation:gshift 26s ease-in-out infinite reverse}
 .band .bg{position:absolute;inset:-30% 0;z-index:-2;background:radial-gradient(circle at 25% 30%,rgba(247,213,139,.55),transparent 45%),radial-gradient(circle at 80% 70%,rgba(95,184,174,.4),transparent 45%),linear-gradient(180deg,#fdf1e4,#eaf4f0)}
 .band .plank{z-index:-1;opacity:.85}
 .bp1{--c1:#f0d6b0;--c2:#d4a877;--r:-18deg;width:90px;height:360px;left:6%;top:10%}
@@ -498,6 +498,20 @@ footer{background:#e3eee9;padding:4rem 0 1.6rem;border-top:1px solid var(--line)
 [data-theme="dark"] .fan-item.up{background:#e9f0ee;color:#0f191b}
 [data-theme="dark"] .hero{background:radial-gradient(900px 600px at 80% 15%,rgba(95,184,174,.16),transparent 60%),radial-gradient(800px 600px at 5% 95%,rgba(233,130,92,.1),transparent 60%),radial-gradient(600px 400px at 50% 55%,rgba(247,213,139,.07),transparent 70%),var(--bg)}
 @media(max-width:860px){[data-theme="dark"] .links{background:rgba(15,25,27,.98)}}
+
+/* ===== animated gradient + glassmorphism ===== */
+:root{
+  --gbg:linear-gradient(125deg,#e53935 0%,#ffffff 20%,#1e66f5 40%,#111111 58%,#16a34a 78%,#ffffff 92%,#e53935 100%);
+  --glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.65);--glass-s:0 20px 60px rgba(47,138,132,.18)
+}
+@keyframes gshift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero-in{padding:clamp(1.6rem,4vw,3.2rem);border-radius:34px;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--glass-s),inset 0 1px 0 rgba(255,255,255,.7);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+.band .wrap{padding:clamp(1.8rem,5vw,4rem) clamp(1.2rem,4vw,3rem);border-radius:38px;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--glass-s),inset 0 1px 0 rgba(255,255,255,.7);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+.band .stat{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+[data-theme="dark"]{--gbg:linear-gradient(125deg,#b91c1c 0%,#050505 22%,#1d4ed8 42%,#000000 60%,#15803d 80%,#050505 92%,#b91c1c 100%);--glass:rgba(10,14,16,.62);--glass-b:rgba(255,255,255,.14);--glass-s:0 20px 60px rgba(0,0,0,.45)}
+[data-theme="dark"] .hero,[data-theme="dark"] .band{background:var(--gbg);background-size:320% 320%}
+[data-theme="dark"] .band .stat{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+@media(max-width:620px){.hero-in{border-radius:26px}.band .wrap{border-radius:28px}}
 </style>
   <meta name="google-site-verification" content="8fHIni4goez3r2nAeo5Xmw0QVB7fFq-74ntYto1jHNc" />
 </head>
@@ -554,14 +568,6 @@ document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})(
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <canvas id="dust"></canvas>
-  <div class="giant" data-speed="-.2" data-depth="-14" aria-hidden="true">TURBO</div>
-  <div class="plank pk1" data-speed="-.32" data-depth="38"></div>
-  <div class="plank pk2" data-speed=".14" data-depth="-26"></div>
-  <div class="plank pk3" data-speed="-.5" data-depth="52"></div>
-  <div class="plank pk4" data-speed=".2" data-depth="-34"></div>
-  <div class="plank pk5" data-speed="-.4" data-depth="44"></div>
-  <div class="plank pk6" data-speed=".3" data-depth="-20"></div>
   <div class="wrap">
     <div class="hero-in" data-speed="-.06">
       <span class="eyebrow hin" style="--dl:.2s">15 years of craftsmanship · Trichy</span>
@@ -628,9 +634,6 @@ document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})(
 
 <!-- STATS BAND -->
 <section class="band">
-  <div class="bg" data-speed=".22"></div>
-  <div class="plank bp1" data-speed="-.25"></div>
-  <div class="plank bp2" data-speed=".3"></div>
   <div class="wrap">
     <span class="eyebrow reveal">Crafted in Trichy</span>
     <h2 class="reveal" style="--dl:.1s">Experience you can <em>see</em> in every joint and finish.</h2>
@@ -856,11 +859,7 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
   const f=t=>{const k=clamp((t-t0)/1800,0,1);el.textContent=Math.round(to*(1-Math.pow(1-k,4)))+sfx;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
 $$("[data-count]").forEach(el=>cio.observe(el));
 
-/* dust particles */
-const hero=$("#home"),cv=$("#dust"),cx=cv.getContext("2d");let W=0,H=0,P=[],heroVis=true;
-function rs(){W=cv.width=hero.offsetWidth;H=cv.height=hero.offsetHeight;P=Array.from({length:Math.min(70,Math.floor(W/16))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,vx:(Math.random()-.5)*.25,vy:-Math.random()*.3-.05,a:Math.random()*.5+.15}))}
-new IntersectionObserver(e=>heroVis=e[0].isIntersecting).observe(hero);
-(function loop(){if(heroVis&&!reduce){cx.clearRect(0,0,W,H);const dk=root.getAttribute("data-theme")==="dark";for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.y<-6){p.y=H+6;p.x=Math.random()*W}cx.beginPath();cx.fillStyle=dk?`rgba(111,207,196,${p.a*.55})`:`rgba(47,138,132,${p.a*.6})`;cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}}requestAnimationFrame(loop)})();
+const hero=$("#home");const rs=()=>{};
 
 /* mouse parallax / spotlight / magnetic / tilt */
 $$("[data-depth]").forEach(el=>el.style.setProperty("--d",el.dataset.depth));
