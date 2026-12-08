@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://turbointerior-woodworks.vercel.app/sitemap.xml
+Sitemap: https://sm-origin-interiors-woodworks.vercel.app/sitemap.xml
